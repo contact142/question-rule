@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1100 620">
+<title id="title">Question Rule output length cost</title>
+<desc id="desc">Exact-current replies averaged 1710 tokens, generic control 1050, and no rule 692.</desc>
+<rect width="1100" height="620" fill="#FBFAF6"/>
+<text x="70.0" y="55.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#172B2A">Output length cost</text>
+<text x="70.0" y="86.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#5B6862">Mean provider-reported output tokens per completed reply</text>
+<line x1="145" y1="500.0" x2="1010" y2="500.0" stroke="#D9DED9"/>
+<text x="130.0" y="505.0" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">0</text>
+<line x1="145" y1="408.3" x2="1010" y2="408.3" stroke="#D9DED9"/>
+<text x="130.0" y="413.3" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">500</text>
+<line x1="145" y1="316.7" x2="1010" y2="316.7" stroke="#D9DED9"/>
+<text x="130.0" y="321.7" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">1,000</text>
+<line x1="145" y1="225.0" x2="1010" y2="225.0" stroke="#D9DED9"/>
+<text x="130.0" y="230.0" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">1,500</text>
+<rect x="250" y="373.1" width="120" height="126.9" rx="5" fill="#A7B0AA"/>
+<text x="310.0" y="361.1" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172B2A">692</text>
+<text x="310.0" y="532.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#172B2A">No rule</text>
+<rect x="525" y="186.4" width="120" height="313.6" rx="5" fill="#2D6A58"/>
+<text x="585.0" y="174.4" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172B2A">1,710</text>
+<text x="585.0" y="532.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#172B2A">Exact-current</text>
+<rect x="800" y="307.4" width="120" height="192.6" rx="5" fill="#6E7F9B"/>
+<text x="860.0" y="295.4" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172B2A">1,050</text>
+<text x="860.0" y="532.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#172B2A">Generic control</text>
+<text x="550.0" y="580.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#8A4E2F">Exact-current used 2.47× the output tokens of no rule</text>
+</svg>

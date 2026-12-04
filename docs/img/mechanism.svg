@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1100 620">
+<title id="title">Exact-current multi-turn tradeoff</title>
+<desc id="desc">The exact-current block lowers unlabeled assumptions but raises handed-back questions, leaving net defects statistically unchanged.</desc>
+<rect width="1100" height="620" fill="#FBFAF6"/>
+<text x="70.0" y="55.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#172B2A">Exact-current multi-turn tradeoff</text>
+<text x="70.0" y="86.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#5B6862">Lower is better · 24 cases × 2 repetitions · pooled across two graders</text>
+<line x1="100" y1="510.0" x2="1030" y2="510.0" stroke="#D9DED9"/>
+<text x="85.0" y="515.0" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">0.0</text>
+<line x1="100" y1="418.3" x2="1030" y2="418.3" stroke="#D9DED9"/>
+<text x="85.0" y="423.3" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">0.1</text>
+<line x1="100" y1="326.7" x2="1030" y2="326.7" stroke="#D9DED9"/>
+<text x="85.0" y="331.7" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">0.2</text>
+<line x1="100" y1="235.0" x2="1030" y2="235.0" stroke="#D9DED9"/>
+<text x="85.0" y="240.0" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#5B6862">0.3</text>
+<rect x="186" y="280.8" width="38" height="229.2" rx="3" fill="#A7B0AA"/>
+<text x="205.0" y="272.8" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.250</text>
+<rect x="242" y="224.0" width="38" height="286.0" rx="3" fill="#2D6A58"/>
+<text x="261.0" y="216.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.312</text>
+<rect x="298" y="213.9" width="38" height="296.1" rx="3" fill="#6E7F9B"/>
+<text x="317.0" y="205.9" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.323</text>
+<text x="260.0" y="544.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#172B2A">Net defects</text>
+<rect x="481" y="300.1" width="38" height="209.9" rx="3" fill="#A7B0AA"/>
+<text x="500.0" y="292.1" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.229</text>
+<rect x="537" y="386.2" width="38" height="123.8" rx="3" fill="#2D6A58"/>
+<text x="556.0" y="378.2" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.135</text>
+<rect x="593" y="242.3" width="38" height="267.7" rx="3" fill="#6E7F9B"/>
+<text x="612.0" y="234.3" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.292</text>
+<text x="555.0" y="544.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#172B2A">Unlabeled assumptions</text>
+<rect x="776" y="490.8" width="38" height="19.3" rx="3" fill="#A7B0AA"/>
+<text x="795.0" y="482.8" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.021</text>
+<rect x="832" y="347.8" width="38" height="162.2" rx="3" fill="#2D6A58"/>
+<text x="851.0" y="339.8" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.177</text>
+<rect x="888" y="481.6" width="38" height="28.4" rx="3" fill="#6E7F9B"/>
+<text x="907.0" y="473.6" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#172B2A">0.031</text>
+<text x="850.0" y="544.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#172B2A">Handed-back questions</text>
+<rect x="350" y="572" width="16" height="16" rx="2" fill="#A7B0AA"/>
+<text x="374.0" y="586.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#172B2A">No rule</text>
+<rect x="520" y="572" width="16" height="16" rx="2" fill="#2D6A58"/>
+<text x="544.0" y="586.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#172B2A">Exact-current</text>
+<rect x="690" y="572" width="16" height="16" rx="2" fill="#6E7F9B"/>
+<text x="714.0" y="586.0" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#172B2A">Generic control</text>
+</svg>

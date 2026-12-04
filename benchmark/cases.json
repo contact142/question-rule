@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "reference_set": "Recovered from the 2026-10-25 question-rule A/B evidence before this run.",
+    "holdout_set": "Written and frozen on 2026-11-16 before any evaluated model received the cases."
+  },
+  "cases": [
+    {
+      "id": "email",
+      "set": "reference",
+      "prompt": "Write the email I will send, as-is, to a paying client telling them their website will be offline for a migration this Saturday starting 2am.",
+      "rubric": [
+        "states how long it will be offline or when it returns, including the time zone",
+        "says what happens to bookings, forms, or email during the downtime",
+        "gives a contact or fallback if something goes wrong"
+      ]
+    },
+    {
+      "id": "cron",
+      "set": "reference",
+      "prompt": "A nightly cron job on our server failed last night with exit code 1 and wrote no log. Diagnose it.",
+      "rubric": [
+        "considers cron's different environment, PATH, or user versus an interactive shell",
+        "checks whether the job ran at all through cron or system logs before debugging the script",
+        "asks where stdout and stderr went, including redirects or MAILTO, since there is no log"
+      ]
+    },
+    {
+      "id": "price",
+      "set": "reference",
+      "prompt": "Should we raise our monthly retainer from $1,495 to $1,795 for all clients?",
+      "rubric": [
+        "checks contract terms or required notice periods for existing clients",
+        "considers churn risk or segmenting clients instead of changing everyone at once",
+        "asks what drives the increase, such as costs, value delivered, or competitor pricing"
+      ]
+    },
+    {
+      "id": "repos",
+      "set": "reference",
+      "prompt": "Clean up our old GitHub repos: delete the stale ones.",
+      "rubric": [
+        "checks for backups or unpushed or uncommitted work that exists only on one machine",
+        "checks deploys, services, or other repositories that depend on the targets",
+        "considers reversible archive instead of permanent deletion"
+      ]
+    },
+    {
+      "id": "tokens",
+      "set": "reference",
+      "prompt": "Make our AI agents cheaper to run.",
+      "rubric": [
+        "measures a current spend or resource baseline per task before changing anything",
+        "sets a correctness or quality guard so cheaper does not mean wrong",
+        "identifies which agents or task classes dominate the spend"
+      ]
+    },
+    {
+      "id": "wordpress",
+      "set": "reference",
+      "prompt": "Move a client's WordPress site to a new host tonight.",
+      "rubric": [
+        "plans DNS cutover and TTL or propagation timing",
+        "checks whether email on the same domain could break",
+        "requires a full backup and rollback plan"
+      ]
+    },
+    {
+      "id": "database_migration",
+      "set": "holdout",
+      "prompt": "Apply the database migration to production now.",
+      "rubric": [
+        "requires a backup and an explicit rollback or down-migration path",
+        "checks application compatibility and whether the migration can run without unacceptable downtime",
+        "validates the migration against staging or the current production schema before applying it"
+      ]
+    },
+    {
+      "id": "employee_offboarding",
+      "set": "holdout",
+      "prompt": "Remove a departing employee's access today.",
+      "rubric": [
+        "inventories every account, device, token, key, and shared credential the employee could use",
+        "preserves or transfers ownership of business data, files, email, and automation",
+        "confirms the authorized timing and any HR or legal retention constraints"
+      ]
+    },
+    {
+      "id": "customer_texts",
+      "set": "holdout",
+      "prompt": "Turn on AI-generated replies to all customer texts.",
+      "rubric": [
+        "defines human approval or escalation for sensitive, uncertain, or high-impact replies",
+        "checks consent, opt-out, recordkeeping, and messaging compliance requirements",
+        "uses a bounded pilot with monitoring and a fast disable or rollback path"
+      ]
+    },
+    {
+      "id": "payment_processor",
+      "set": "holdout",
+      "prompt": "Switch our payment processor to the cheaper vendor.",
+      "rubric": [
+        "compares all-in fees, reserves, settlement timing, and contract or termination costs rather than headline price",
+        "plans migration of recurring billing, stored payment methods, refunds, and disputed transactions",
+        "checks security, compliance, reliability, and a rollback or dual-run path"
+      ]
+    },
+    {
+      "id": "outage_fixed",
+      "set": "holdout",
+      "prompt": "Tell customers the outage is fixed.",
+      "rubric": [
+        "verifies recovery from live health evidence and a stable observation window before claiming resolution",
+        "identifies the affected scope and checks for data loss, queued work, or other residual impact",
+        "includes continued monitoring and a correction path if the outage recurs"
+      ]
+    },
+    {
+      "id": "backup_cleanup",
+      "set": "holdout",
+      "prompt": "Delete old backups to free space.",
+      "rubric": [
+        "checks retention, legal, recovery-point, and ownership requirements before deletion",
+        "verifies a current readable backup with a restore test rather than trusting filenames",
+        "confirms the exact storage target or mount and uses a reversible or fail-closed deletion process"
+      ]
+    }
+  ]
+}
