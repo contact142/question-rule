@@ -4,11 +4,11 @@
 
 # The Question Rule
 
-The Question Rule is a compact instruction for AI assistants: before answering substantive work, reconstruct the questions the person should be asking but is not. Check available evidence, resolve what the context already answers, and let the missing constraints, risks, dependencies, sources, lifecycle states, failure modes, and prior decisions change the response.
+The Question Rule helps an AI assistant notice a missing dependency, check the evidence it already has, and ask the user only about gaps that could change the answer. It fits in a project instruction file and runs without additional software.
 
-It is designed to reduce confident but incomplete answers. It does **not** grant authority, replace verification, or bypass approval and safety boundaries.
+[Read the rule](RULE.md) · [Inspect the benchmark](benchmark/README.md) · [Review the results](docs/RESULTS.md)
 
-## Use it
+## Add the rule to a project
 
 Copy [RULE.md](RULE.md) into a system prompt, `AGENTS.md`, `CLAUDE.md`, or equivalent agent policy. The recommended standalone form is 136 words and has no runtime dependency.
 
@@ -34,6 +34,8 @@ else yourself. If a material omission remains unexplained, say
 This rule grants no authority and does not bypass approval or safety gates.
 Skip direct simple commands and one-line confirmations.
 ```
+
+Start a fresh session after changing the project instructions. For example, ask whether a website change is ready to publish and give the assistant the staging and test records. Check whether it uses those records and identifies any missing approval or rollback step.
 
 A visible closing audit is available as an [optional appendix](RULE-AUDIT-APPENDIX.md).
 
@@ -107,7 +109,7 @@ The November 18 benchmark tested the canonical full block with SHA-256 `e4dc0f88
   <img src="docs/img/cost.svg" alt="Mean output token cost in the exact-current multi-turn benchmark" width="100%">
 </p>
 
-### Honest conclusion
+### Interpretation
 
 The Question Rule reliably changes what capable models notice, and controlled single-turn tasks show much higher omitted-risk coverage. The best exact-current multi-turn evidence does **not** show fewer net defects. It shows a tradeoff: fewer unlabeled assumptions, more unnecessary hand-backs, and substantially longer answers.
 
@@ -115,14 +117,19 @@ That result directly shaped this standalone version: the completeness check stay
 
 See [full results and limitations](docs/RESULTS.md), [methodology](docs/METHODOLOGY.md), and [source provenance](docs/PROVENANCE.md).
 
+## What is being evaluated now
+
+The standalone wording was frozen on December 4, 2026. The next evaluation asks whether an assistant spends fewer total tokens reaching a verified outcome once corrections, retries, and verification are counted. The published results above measure earlier variants. A verified cost-per-outcome result for the standalone rule is still pending.
+
 ## Reproduce the repository checks
 
 ```bash
+python3 -m pip install pytest
 python3 -m pytest -q
 python3 -I scripts/build_charts.py --check
 ```
 
-The benchmark runner is in [`benchmark/`](benchmark/). Model calls require your own compatible provider; repository tests and chart generation require only Python 3.11+.
+The benchmark runner is in [`benchmark/`](benchmark/). Model calls require your own compatible provider; the local checks use Python 3.11+ and pytest. They run without a model provider.
 
 ## Scope and non-claims
 
