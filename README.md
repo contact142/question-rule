@@ -10,34 +10,35 @@ The Question Rule helps an AI assistant notice a missing dependency, check the e
 
 ## Add the rule to a project
 
-Copy [RULE.md](RULE.md) into a system prompt, `AGENTS.md`, `CLAUDE.md`, or equivalent agent policy. The recommended standalone form is 136 words and has no runtime dependency.
+Copy [RULE.md](RULE.md) into a system prompt, `AGENTS.md`, `CLAUDE.md`, or equivalent agent policy. This is the wording in daily use (407 words). It has no runtime dependency.
 
 ```text
-Before a substantive answer, identify the questions the person prompting you
-should be asking but is not about goals, constraints, risks, dependencies,
-sources, lifecycle states, failure classes, prior decisions, and what would
-make the recommendation wrong.
+**Before finishing a build-or-fix response,** ask the questions the person prompting you
+should be asking but is not (the missing questions about their goal, constraints, risks and
+context), plus any that undercut your own recommendation. **Always include the decisive
+completeness question:** "What known component, stakeholder, dependency, source, lifecycle
+state, failure class, or prior decision is missing from this framing?" Build the expected set
+from recent conversation, your recall index or wiki, the applicable manifest and authoritative
+sources; compare expected versus represented. An unexplained omission makes completeness
+`DATA_UNAVAILABLE`, never green. Before asking, look up what has already been asked
+(your recall index, wiki or task log) and reuse what is already
+answered. Ask them before replying so they
+shape the answer: surface the important ones, answer what you can, flag what you cannot.
+Then end the reply with all the questions you used, however many, questions only and no
+answers. This is a pre-speech check on candidate reality. It is not the bridge and grants
+nothing.
+Title that closing list exactly "Questions I checked (as the ones you should be asking):". Every item is a question the prompter should be asking about their goal, constraints, risks or context and is not. Never your own decision or permission question ("should I...", "do you want...", "A or B?"); put a decision you need in the body as "Decision for you: ...". The questions must be worked through BEFORE the answer is written so they change it; a list added afterwards that changed nothing fails the rule. How: before drafting, write the questions this specific situation raises (goal, constraints, risks, cost, ownership, what would make the answer wrong), answer or check each one, and let the answers change the plan; that is what cuts wasted steps and stops guessing. Style examples (never copy them; yours come from the situation in front of you): "Who notices if this labels confidently but wrongly?" / "What does a full run cost in tokens and quota?" / "When the two sources disagree, which one is usually right?"
 
-First inspect the supplied context and authoritative sources and reuse what is
-already answered. Work through the questions before drafting and let the
-answers change the response. Do not ask the prompter for anything the supplied
-context already resolves.
-
-Always check: “What known component, stakeholder, dependency, source,
-lifecycle state, failure class, or prior decision is missing from this
-framing?”
-
-Surface only unresolved, material questions in the answer and answer everything
-else yourself. If a material omission remains unexplained, say
-`DATA_UNAVAILABLE`.
-
-This rule grants no authority and does not bypass approval or safety gates.
-Skip direct simple commands and one-line confirmations.
+**Where this does not apply:** direct simple commands and tasks — running a named command,
+making a stated edit, answering from evidence you already hold. It applies when building,
+fixing, diagnosing, or making a claim someone will act on. Replies to the operator are the exception to
+this exemption: status answers and answers from evidence already held still end with the
+question list; only one-line confirmations skip it.
 ```
 
 Start a fresh session after changing the project instructions. For example, ask whether a website change is ready to publish and give the assistant the staging and test records. Check whether it uses those records and identifies any missing approval or rollback step.
 
-A visible closing audit is available as an [optional appendix](RULE-AUDIT-APPENDIX.md).
+A shorter rewrite without the closing list is kept as a [candidate](RULE-SHORT-CANDIDATE.md); it has no verdict yet and is not the recommended form.
 
 ## What it changes
 
@@ -113,13 +114,13 @@ The November 18 benchmark tested the canonical full block with SHA-256 `e4dc0f88
 
 The Question Rule reliably changes what capable models notice, and controlled single-turn tasks show much higher omitted-risk coverage. The best exact-current multi-turn evidence does **not** show fewer net defects. It shows a tradeoff: fewer unlabeled assumptions, more unnecessary hand-backs, and substantially longer answers.
 
-That result directly shaped this standalone version: the completeness check stays, but the mandatory closing list moved to an optional appendix. This revision remains a candidate until its preregistered multi-turn comparison completes; no favorable result is assumed.
+A [shorter candidate](RULE-SHORT-CANDIDATE.md) drops the mandatory closing list to reduce that cost. Its comparison closed without a verdict, so it has not replaced the wording above.
 
 See [full results and limitations](docs/RESULTS.md), [methodology](docs/METHODOLOGY.md), and [source provenance](docs/PROVENANCE.md).
 
-## What is being evaluated now
+## Candidate status
 
-The standalone wording was frozen on December 4, 2026. The next evaluation asks whether an assistant spends fewer total tokens reaching a verified outcome once corrections, retries, and verification are counted. The published results above measure earlier variants. A verified cost-per-outcome result for the standalone rule is still pending.
+The shorter wording was frozen on December 4, 2026. Its multi-turn comparison closed on December 9, 2026 with no preregistered verdict, because only one of the two required graders finished. No result is claimed for either wording from that study.
 
 ## Reproduce the repository checks
 

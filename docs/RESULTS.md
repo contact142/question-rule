@@ -82,9 +82,9 @@ This was an exploratory follow-up, not the primary preregistered comparison. The
 
 The finding locates much of the hand-back cost in the mandatory footer, but grader noise is not controlled and the stripped replies were not regenerated. It justifies a candidate test of the standalone wording; it does not prove improvement.
 
-## 4. Current standalone revision
+## 4. Short candidate
 
-The wording in `RULE.md` was frozen for a candidate-only multi-turn comparison on 2026-12-04. Status: **TESTING**. Until the retained report is complete and verified, its net effect is `DATA_UNAVAILABLE`.
+The wording in `RULE-SHORT-CANDIDATE.md` was frozen for a candidate-only multi-turn comparison on 2026-12-04. Status: **CLOSED, NO VERDICT** (2026-12-09). Only one of the two required graders finished, so its net effect is `DATA_UNAVAILABLE`.
 
 ## What remains unproved
 

@@ -11,7 +11,7 @@ python3 question_rule_benchmark.py generate \
   --endpoint "$MODEL_ENDPOINT" \
   --auth-env-var MODEL_TOKEN \
   --model your-generator-model \
-  --short-rule ../RULE.md \
+  --short-rule ../RULE-SHORT-CANDIDATE.md \
   --full-rule ../RULE.md \
   --arms none,short,control \
   --output output/generation.json

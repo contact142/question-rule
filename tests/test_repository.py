@@ -11,10 +11,17 @@ def test_rule_has_the_completeness_and_authority_boundaries():
     rule_path = ROOT / "RULE.md"
     rule = rule_path.read_text()
     assert "What known component, stakeholder, dependency" in rule
-    assert "Do not ask the prompter for anything" in rule
-    assert "grants no authority" in rule
+    assert "Title that closing list exactly" in rule
+    assert "grants\n> nothing" in rule or "grants nothing" in rule
     assert "DATA_UNAVAILABLE" in rule
     assert hashlib.sha256(rule_path.read_bytes()).hexdigest() == (
+        "bb5263dc14173337b5608113bf8969159f145814a8c57c003516e863c17b24bd"
+    )
+
+
+def test_short_candidate_stays_frozen():
+    candidate = (ROOT / "RULE-SHORT-CANDIDATE.md").read_bytes()
+    assert hashlib.sha256(candidate).hexdigest() == (
         "310cfb66883e10532ccfde3d9fe114f90908450f240ba17a69fb06f45b423cf7"
     )
 
