@@ -6,6 +6,8 @@
 
 The Question Rule helps an AI assistant notice a missing dependency, check the evidence it already has, and ask the user only about gaps that could change the answer. It fits in a project instruction file and runs without additional software.
 
+**What it is for.** The prompt never holds everything. The rule is meant to make the agent consider, and act on, what the person prompting should have asked or done: a wider view of the task, so that work does not have to be repeated because it was reported done while it had introduced a problem or rested on a made-up fact. Extra tokens are worth paying when they save that repeat.
+
 [Read the rule](RULE.md) · [Inspect the benchmark](benchmark/README.md) · [Review the results](docs/RESULTS.md)
 
 ## Add the rule to a project
@@ -117,6 +119,8 @@ The Question Rule reliably changes what capable models notice, and controlled si
 A [shorter candidate](RULE-SHORT-CANDIDATE.md) drops the mandatory closing list to reduce that cost. Its comparison closed without a verdict, so it has not replaced the wording above.
 
 See [full results and limitations](docs/RESULTS.md), [methodology](docs/METHODOLOGY.md), and [source provenance](docs/PROVENANCE.md).
+
+None of these studies gave the assistant tools or let it carry out a task. They did not measure rework, problems introduced by the work itself, or false reports of completion, which are what the rule is for.
 
 ## Candidate status
 
