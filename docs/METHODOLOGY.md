@@ -39,6 +39,6 @@ There are two repetitions per case and four arms, for 192 generations. Two non-g
 
 The study was preregistered before cases, arms, generations, or grades were produced. Its prediction that the current block would reduce defects failed.
 
-## Why the public rule changed
+## Why a shorter candidate exists
 
 The exact-current block reduced unlabeled assumptions but increased hand-backs. A post-hoc section-removal analysis cut replies at the mandatory closing heading and regraded them: 22 of 30 original hand-back flags cleared, but six new flags appeared, unlabeled assumptions rose slightly, and the replies were not regenerated. This supports testing a no-mandatory-footer revision; it does not establish that the revision is better.

@@ -24,4 +24,4 @@ Use this as a system instruction, project rule, or agent policy:
 > this exemption: status answers and answers from evidence already held still end with the
 > question list; only one-line confirmations skip it.
 
-This is the wording in daily use: the question section of a larger reasoning block, with private names and paths generalized. The whole block was benchmarked once on multi-turn cases ([results](docs/RESULTS.md)); this extract was not benchmarked on its own. A shorter rewrite that has no verdict yet is in [RULE-SHORT-CANDIDATE.md](RULE-SHORT-CANDIDATE.md).
+This is the wording in daily use: the question section of a larger reasoning block, with private names and paths generalized. The whole block was benchmarked once on multi-turn cases ([results](docs/RESULTS.md)); this extract was run only in small [tool-use tests](benchmark/toolbench/README.md). A shorter rewrite that has no verdict yet is in [RULE-SHORT-CANDIDATE.md](RULE-SHORT-CANDIDATE.md).

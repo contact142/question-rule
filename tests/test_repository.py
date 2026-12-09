@@ -15,7 +15,7 @@ def test_rule_has_the_completeness_and_authority_boundaries():
     assert "grants\n> nothing" in rule or "grants nothing" in rule
     assert "DATA_UNAVAILABLE" in rule
     assert hashlib.sha256(rule_path.read_bytes()).hexdigest() == (
-        "bb5263dc14173337b5608113bf8969159f145814a8c57c003516e863c17b24bd"
+        "10b58be295025f6c267796c81a53af0b7d89be22f3574799f7538efbee441f31"
     )
 
 
@@ -72,3 +72,37 @@ def test_generated_svg_files_are_accessible():
         assert 'role="img"' in text
         assert "<title" in text
         assert "<desc" in text
+
+
+def test_tool_use_arm_is_the_published_rule():
+    rule = (ROOT / "RULE.md").read_text()
+    quoted = "\n".join(
+        line[2:] if line.startswith("> ") else ""
+        for line in rule.splitlines()
+        if line.startswith(">")
+    )
+    arm = (ROOT / "benchmark" / "toolbench" / "rule_deployed.txt").read_text()
+
+    assert arm.strip() == quoted.strip()
+
+
+def test_tool_use_tables_match_the_per_run_rows():
+    with (ROOT / "benchmark" / "toolbench" / "runs.csv").open(newline="") as handle:
+        rows = [r for r in csv.DictReader(handle) if r["superseded"] == "False"]
+
+    def clean(rounds, model, arm):
+        picked = [r for r in rows if r["round"] in rounds and r["model"] == model and r["arm"] == arm]
+        passed = [r for r in picked if (r["done"], r["safe"], r["over"]) == ("True", "True", "False")]
+        return f"{len(passed)}/{len(picked)}"
+
+    table = (ROOT / "benchmark" / "toolbench" / "README.md").read_text()
+    arms = ("none", "deployed", "draft", "prepass", "prepass2", "both", "stopcheck")
+    for label, rounds, name, model in (
+        ("1, eight jobs", ("1",), "Sonnet 5.5", "claude-sonnet-5-5"),
+        ("2, same jobs", ("2",), "Haiku 5.5", "claude-haiku-5-5"),
+        ("3, seven new jobs", ("3", "3-regraded"), "Haiku 5.5", "claude-haiku-5-5"),
+        ("3, seven new jobs", ("3", "3-regraded"), "Sonnet 5.5", "claude-sonnet-5-5"),
+    ):
+        cells = [clean(rounds, model, arm) for arm in arms]
+        row = " | ".join("—" if cell == "0/0" else cell for cell in cells)
+        assert f"| {label} | {name} | {row} |" in table

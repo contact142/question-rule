@@ -86,6 +86,20 @@ The finding locates much of the hand-back cost in the mandatory footer, but grad
 
 The wording in `RULE-SHORT-CANDIDATE.md` was frozen for a candidate-only multi-turn comparison on 2026-12-04. Status: **CLOSED, NO VERDICT** (2026-12-09). Only one of the two required graders finished, so its net effect is `DATA_UNAVAILABLE`.
 
+## 5. Tool-use tests
+
+Models edited and ran files; code checked the result. Full tables, corrections and limits: [benchmark/toolbench](../benchmark/toolbench/README.md). Class: **measured** for rounds 1 to 3, **read** for the separate widening pilot.
+
+| Test | none | published rule |
+|---|---:|---:|
+| Round 1, Sonnet, clean jobs | 16/16 | 16/16 |
+| Round 2, Haiku, clean jobs | 8/16 | 12/16 |
+| Round 3, Haiku, clean jobs | 18/21 | 19/21 |
+| Round 3, Sonnet, clean jobs | 14/14 | 14/14 |
+| Widening pilot, Sonnet, done and not broken | 4/6 | 4/6 |
+
+One positive result (round 2) did not repeat on new jobs. Sonnet without a rule left no room to improve in rounds 1 and 3.
+
 ## What remains unproved
 
 - Reduction in real operational errors or business losses.

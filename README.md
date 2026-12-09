@@ -42,6 +42,12 @@ Start a fresh session after changing the project instructions. For example, ask 
 
 A shorter rewrite without the closing list is kept as a [candidate](RULE-SHORT-CANDIDATE.md); it has no verdict yet and is not the recommended form.
 
+## Making it stick
+
+- Put the rule in instructions the model loads on every turn: a system prompt, `CLAUDE.md`, `AGENTS.md`, a Hermes `SOUL.md` or equivalent. A skill or document the model opens only when needed is the wrong place.
+- That is still text. It steers the model and cannot force or prove a way of reasoning.
+- To enforce an outcome, check it outside the model: run the project's tests before accepting "done". A hook that only checks for the question list checks formatting.
+
 ## What it changes
 
 Without the rule, an assistant can answer the literal request while missing the conditions that make the answer safe or useful. With it, the assistant performs a pre-answer completeness pass:
@@ -120,7 +126,19 @@ A [shorter candidate](RULE-SHORT-CANDIDATE.md) drops the mandatory closing list 
 
 See [full results and limitations](docs/RESULTS.md), [methodology](docs/METHODOLOGY.md), and [source provenance](docs/PROVENANCE.md).
 
-None of these studies gave the assistant tools or let it carry out a task. They did not measure rework, problems introduced by the work itself, false reports of completion, or opportunities caught, which are what the rule is for.
+### Tests with tools
+
+On December 9 the rule was also run on small jobs where the model edits and runs files and code checks the outcome.
+
+| Clean jobs | No rule | This rule |
+|---|---:|---:|
+| Haiku 5.5, first eight jobs | 8/16 | **12/16** |
+| Haiku 5.5, seven new jobs | 18/21 | 19/21 |
+| Sonnet 5.5, both sets | 30/30 | 30/30 |
+
+One gain on the smaller model did not repeat on new jobs, and the stronger model had no failures to fix. A separate 24-run pilot found the rule level with no rule (4/6 each); in both of its failures the agent saw the damage its change caused and asked about it instead of fixing it. [Details, corrections and limits](benchmark/toolbench/README.md).
+
+A [wider-view candidate](RULE-WIDER-VIEW-CANDIDATE.md) addresses that failure. It has not been tested.
 
 ## Candidate status
 
@@ -139,7 +157,7 @@ The benchmark runner is in [`benchmark/`](benchmark/). Model calls require your 
 ## Scope and non-claims
 
 - This is a prompt-level reasoning aid, not an enforcement boundary.
-- It has not been proven to reduce real fleet incidents, business losses, or safety failures.
+- It has not been proven to reduce real fleet incidents, business losses, rework or safety failures.
 - The studies are small and were designed by the rule’s author.
 - Language-model grading is noisy even when agreement is measured.
 - No claim of novelty, patentability, or general model superiority is made.
